@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Opskeep / Elliot Security Gate — Together 2 Thrive (v1.0.0)</title>
+  <style>
+    :root {
+      --bg: #faf6ef; --surface: #ffffff; --ink: #111111; --muted: #594f43;
+      --border: #e5dccb; --gold: #7d5817; --warn: #9a3412; --ok: #166534;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.55 system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); padding: 28px 18px 64px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    .banner { background: #111; color: #fff; padding: 14px 20px; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .pill--lock { background: #991b1b; color: #fff; }
+    .pill--low { background: #14532d; color: #fff; }
+    .pill--rev { background: #b45309; color: #fff; }
+    .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-bottom: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px; margin-bottom: 16px; }
+    h1 { font-size: 22px; margin: 0 0 4px; }
+    h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--gold); margin: 0 0 10px; }
+    p { margin: 0 0 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: #f3ede2; padding: 2px 6px; border-radius: 5px; word-break: break-all; }
+    .diagram { background: #f6f1e8; border: 1px dashed #c8b89d; border-radius: 10px; padding: 14px; font-family: ui-monospace, monospace; font-size: 13px; white-space: pre-wrap; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="banner">
+      <div>
+        <h1>Opskeep / Elliot Security Baseline — Together 2 Thrive Website</h1>
+        <div style="font-size:13px;opacity:.85;">Baseline v1.0.0 &middot; Schema 2.3 &middot; Namecheap Static Web Hosting</div>
+      </div>
+      <div class="meta-row">
+        <span class="pill pill--low">LOW / FAST_TRACK</span>
+        <span class="pill pill--rev">REVIEW_REQUIRED</span>
+        <span class="pill pill--lock">DEV: LOCKED</span>
+        <span class="pill pill--lock">DEPLOY: LOCKED</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. Constraint &amp; Approval Scope</h2>
+      <p><strong>Constraint:</strong> Mothers who are struggling after birth can only find Together 2 Thrive through a phone number on a banner or a social account; there is nowhere that names the symptoms, says help exists, and shows how to reach them.</p>
+      <p><strong>Proposed approval scope:</strong> <code>development</code>, <code>production:namecheap-static</code> &nbsp;|&nbsp; <strong>Assurance targets (skill policy):</strong> ASVS <code>L1</code>, SLSA Build <code>1</code>, SLSA Source <code>1</code> &nbsp;|&nbsp; <strong>Blocking open decisions:</strong> <code>0</code></p>
+      <p><strong>Design digest:</strong> <code>e6f204dd43926348394f2741dc296dea80b5cc9cb7f3c807423d4a18204a0cd3</code></p>
+    </div>
+
+    <div class="grid">
+      <div class="card" style="margin:0;">
+        <h2>2. Trust Boundaries</h2>
+        <div class="diagram">[Public Visitor] --HTTPS--&gt; [TB-001] --&gt; [CMP-001: Namecheap Static HTML/CSS/JS]
+                                              |-- client wa.me / tel: link --&gt; [054 783 5124]
+[PrinceCaleb.dev] --SFTP/HTTPS--&gt; [TB-002] --&gt; [CMP-001: public_html + .htaccess]</div>
+      </div>
+      <div class="card" style="margin:0;">
+        <h2>3. Data &amp; Identity Summary</h2>
+        <p><strong>Visitor data stored:</strong> None (stateless public site; WhatsApp/Call links open directly on the visitor's phone).</p>
+        <p><strong>Restricted asset:</strong> Namecheap cPanel/SFTP credentials (MFA-protected, held only by PrinceCaleb.dev, never in git).</p>
+        <p><strong>Pre-launch consent:</strong> Confirm attendee consent for real Tarkwa outreach photos before upload.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>4. Top Credible Threats &amp; Essential Controls (7 Required LOW Domains)</h2>
+      <table>
+        <thead><tr><th>Control</th><th>Domain</th><th>Requirement</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td><code>CTL-GOV-001</code></td><td>GOVERNANCE</td><td>Explicit owner approval of v1.0.0 before implementation or deployment.</td><td><code>PLANNED</code></td></tr>
+          <tr><td><code>CTL-CFG-001</code></td><td>CONFIG</td><td>Hardened Namecheap <code>.htaccess</code>: HTTPS redirect, HSTS, strict CSP (self + Google Fonts + <code>frame-src https://www.youtube-nocookie.com</code> for click-to-load event videos), <code>nosniff</code>, <code>X-Frame-Options: DENY</code>, <code>Referrer-Policy</code>, <code>Options -Indexes</code>.</td><td><code>PLANNED</code></td></tr>
+          <tr><td><code>CTL-SEC-001</code></td><td>SECRETS</td><td>No credentials in git or client files; MFA on Namecheap cPanel/SFTP; pre-deploy secret scan.</td><td><code>PLANNED</code></td></tr>
+          <tr><td><code>CTL-INP-001</code></td><td>INPUT</td><td>Zero server-side forms/handlers; safe DOM APIs only (no <code>innerHTML</code>/<code>eval</code>); <code>rel="noopener noreferrer"</code> on external links.</td><td><code>PLANNED</code></td></tr>
+          <tr><td><code>CTL-SC-001</code></td><td>SUPPLY_CHAIN</td><td>Zero third-party JS libraries or trackers; inline Lucide SVGs; Google Fonts CSS only.</td><td><code>PLANNED</code></td></tr>
+          <tr><td><code>CTL-DEP-001</code></td><td>DEPLOY</td><td>Encrypted SFTP/FTPS or cPanel HTTPS upload from tagged git commit; post-deploy check of <code>054 783 5124</code>, WhatsApp &amp; <code>112</code>.</td><td><code>PLANNED</code></td></tr>
+          <tr><td><code>CTL-LOG-001</code></td><td>LOGGING</td><td>No visitor tracking cookies or PII logging; standard Namecheap access/error logs.</td><td><code>PLANNED</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>5. Required Gates &amp; Approval Action</h2>
+      <p><strong>GATE-001 (PRE_IMPLEMENTATION, blocking):</strong> Owner explicitly approves baseline <code>v1.0.0</code> for scope <code>development</code> and <code>production:namecheap-static</code>.<br />
+      <strong>GATE-002 (PRE_DEPLOY, blocking):</strong> Verify <code>.htaccess</code> headers, zero secrets, live phone/WhatsApp/<code>112</code> links, and attendee photo consent before Namecheap launch.</p>
+      <p style="margin-top:12px;padding:12px;background:#faf6ef;border-left:4px solid var(--gold);border-radius:6px;"><strong>To approve in chat:</strong> Reply <em>"Approve security baseline v1.0.0 for development and production:namecheap-static"</em> (or tell me what to adjust).</p>
+    </div>
+  </div>
+</body>
+</html>

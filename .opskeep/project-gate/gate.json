@@ -1,0 +1,43 @@
+{
+  "skill": "Opskeep-project-gate",
+  "version": "1.1.0",
+  "project": "Together 2 Thrive website",
+  "status": "approved",
+  "approved_at": "2026-12-07T17:59:27Z",
+  "approval_method": "dashboard",
+  "implementation_authorized": false,
+  "next_gate": "opskeep-elliot-design",
+  "direction": {
+    "id": "A",
+    "name": "Warm Gold & Ink"
+  },
+  "decisions": {
+    "confirmed": 22,
+    "inferred": 0,
+    "open": 0,
+    "blocking": 0,
+    "confirmed_explicitly": 22,
+    "confirmed_by_gate_approval": 0
+  },
+  "state_hash": "6b8fc6ffe97ce171",
+  "files": {
+    "PROJECT.md": "bc0e6a9eb2b96ff0ed26d143ff08c932f95a778c247387aab1da03df2732ba71",
+    "assumptions.md": "7b631a7505d46155f3c370733ee49f2391614a8dee88d9cf61877aad8eba230e",
+    "decisions.yaml": "8b3192cc1060cc0497488624f2237ce36c510601e291079c6b13073e2a30038a",
+    "tokens.json": "9d08d21b39d2ff2722274841485d7b268fd1d6a271c7fad4b2daaad4562b9e61",
+    "intake.yaml": "68bac6f6ebf3007bf19e952236351db3bb7d6259727a78169ffadbb47bc7ab42",
+    "DESIGN.md": "81938c5113eba9dca89fd9778993cc50a374f45a542e718020d21ce02e3de8e0",
+    "screens.md": "51edeae9d49d1d98f3a534af58936da43ccddc93527af2fb98eec6363066d0b1",
+    "components.md": "cb31cd30e472494daaa315dac764479df1cc233e8cb5929a50a46b143240ec8a",
+    "responsive.md": "2a7e18d960f6c329e067ad20b8cdb2d7a3bc7202c3f765a30722746d52356eb7",
+    "accessibility.md": "1009dc05d7d2df2b482cd19e2e181a954e7bcc8b261e957a2f03d339db749b85",
+    "state.json": "db87465a1bf67fe3066e56c12cc1bfac6359217f950ae0b0079dd7fb36eba766"
+  },
+  "history": [
+    {
+      "at": "2026-12-07T17:59:27Z",
+      "event": "approved",
+      "detail": "via dashboard"
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Together 2 Thrive website Project Gate</title>
+<style>
+:root{
+  --bg:#f6f6f3;--panel:#ffffff;--ink:#16181d;--muted:#565d6b;--line:#dfe1e6;--line-strong:#c7cad2;
+  --accent:#2447b8;--accent-ink:#ffffff;--accent-soft:#e8edfb;
+  --ok:#0f6a3b;--ok-bg:#e3f3ea;--warn:#7a4700;--warn-bg:#fcefd6;--bad:#a11d12;--bad-bg:#fbe7e4;
+  --info:#28449a;--info-bg:#e8edfb;--neutral:#3f4652;--neutral-bg:#eceef1;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 20px rgba(16,24,40,.05);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1115;--panel:#171a20;--ink:#eceef2;--muted:#a3aab8;--line:#2a2f39;--line-strong:#3a4150;
+  --accent:#8fb0ff;--accent-ink:#0b1020;--accent-soft:#1c2540;
+  --ok:#66d19a;--ok-bg:#12301f;--warn:#f2c26b;--warn-bg:#33270d;--bad:#ff9d92;--bad-bg:#3a1714;
+  --info:#a9c0ff;--info-bg:#1c2540;--neutral:#c5cad4;--neutral-bg:#232833;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3);}}
+:root[data-theme="dark"]{
+  --bg:#0f1115;--panel:#171a20;--ink:#eceef2;--muted:#a3aab8;--line:#2a2f39;--line-strong:#3a4150;
+  --accent:#8fb0ff;--accent-ink:#0b1020;--accent-soft:#1c2540;
+  --ok:#66d19a;--ok-bg:#12301f;--warn:#f2c26b;--warn-bg:#33270d;--bad:#ff9d92;--bad-bg:#3a1714;
+  --info:#a9c0ff;--info-bg:#1c2540;--neutral:#c5cad4;--neutral-bg:#232833;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 20px rgba(0,0,0,.3);}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans)}
+button,input,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
+p{margin:0}
+[hidden]{display:none!important}
+.mono{font-family:var(--mono)}
+.eyebrow{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hint,.why{color:var(--muted);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+.btn{border:1px solid var(--line-strong);background:var(--panel);border-radius:8px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.danger{color:var(--bad)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn[disabled]{opacity:.5;cursor:not-allowed;filter:none}
+.link{background:none;border:0;padding:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:13px}
+.link.on{color:var(--accent);font-weight:600}
+
+.pill{display:inline-block;font:600 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;padding:4px 7px;border-radius:999px;white-space:nowrap}
+.s-CONFIRMED{background:var(--ok-bg);color:var(--ok)}
+.s-INFERRED{background:var(--info-bg);color:var(--info)}
+.s-PROPOSED{background:var(--neutral-bg);color:var(--neutral)}
+.s-NEEDS_INPUT{background:var(--warn-bg);color:var(--warn)}
+.s-REJECTED{background:var(--bad-bg);color:var(--bad)}
+.s-SUPERSEDED{background:var(--neutral-bg);color:var(--muted);text-decoration:line-through}
+
+input[type=text],textarea{width:100%;padding:10px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel)}
+textarea{resize:vertical;min-height:72px}
+
+.meter{height:8px;background:var(--neutral-bg);border-radius:99px;overflow:hidden}
+.meter>i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .3s ease}
+
+.mini{display:block;width:100%;height:auto;border-radius:6px}
+
+.result{margin-top:14px;padding:14px;border:1px solid var(--line-strong);border-radius:10px;background:var(--panel)}
+.result h3{font-size:15px;margin-bottom:4px}
+.result textarea{font:12px/1.4 var(--mono);min-height:110px;margin:10px 0}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 64px}
+.head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+.head h1{font-size:30px;margin-top:8px}
+.head .sub{color:var(--muted);margin-top:4px;max-width:64ch}
+.ready{min-width:260px;flex:1;max-width:420px}
+.ready .big{font:700 28px/1 var(--mono);display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.ready .big small{font:600 11px var(--mono);color:var(--muted);letter-spacing:.1em}
+.counts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.banner{border:1px solid var(--warn);background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.layout{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 330px;align-items:start}}
+section.blk{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px;box-shadow:var(--shadow)}
+section.blk>h2{font:700 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:8px 16px;margin:0;font-size:14px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+@media (max-width:560px){.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+.trait{display:grid;grid-template-columns:110px 1fr 44px;gap:12px;align-items:center;font-size:14px;margin:8px 0}
+.trait b{font:600 13px var(--mono);text-align:right}
+.block-need{border-color:var(--warn)}
+.need{padding:14px 0;border-top:1px solid var(--line)}
+.need:first-of-type{border-top:0;padding-top:0}
+.need h3{font-size:16px;margin:6px 0}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));margin-top:10px}
+.opt{text-align:left;border:1.5px solid var(--line-strong);background:var(--panel);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opt:hover{border-color:var(--accent);background:var(--accent-soft)}
+.opt b{display:block;font-size:14px}.opt small{color:var(--muted)}
+.area-h{font-size:15px;margin:18px 0 6px}
+.area-h:first-of-type{margin-top:0}
+ul.decs{list-style:none;margin:0;padding:0}
+.dec{padding:12px 0;border-top:1px solid var(--line)}
+.dec:first-child{border-top:0}
+.dec.muted{opacity:.55}
+.dec-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dec-head .id{font-size:12px;color:var(--muted)}
+.dec-title{font-weight:650;flex:1;min-width:160px}
+.dec-val{margin-top:4px}
+.dec-why{margin-top:2px;color:var(--muted);font-size:13px}
+.dec .row{margin-top:8px}
+.dec.changed{border-left:3px solid var(--accent);padding-left:12px;margin-left:-15px}
+.dirs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.dir{border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--panel)}
+.dir.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.dir-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dir-top h3{font-size:16px;flex:1}
+.dir .detail{font-size:13px;display:grid;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.dir .detail dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0}
+.dir .detail dt{color:var(--muted)}.dir .detail dd{margin:0;text-align:right}
+.swatchrow{display:flex;gap:4px}.swatchrow i{width:18px;height:18px;border-radius:5px;border:1px solid var(--line)}
+table.found{width:100%;border-collapse:collapse;font-size:14px}
+table.found td{padding:7px 0;border-top:1px solid var(--line)}
+table.found td:first-child{color:var(--muted);width:42%}
+.risk{display:flex;gap:10px;font-size:14px;padding:6px 0}
+.rail{position:sticky;top:12px}
+@media (max-width:999px){.rail{position:static}}
+.gate{border:2px solid var(--warn);border-radius:14px;padding:18px;background:var(--panel);box-shadow:var(--shadow)}
+.gate.ok{border-color:var(--ok)}
+.gate .state{font:700 15px var(--mono);color:var(--warn);margin:8px 0 4px}
+.gate .fine{font-size:13px;color:var(--muted);margin-bottom:12px}
+.gate ul{margin:0 0 12px;padding-left:18px;font-size:13px;color:var(--warn)}
+.gate .btns{display:grid;gap:8px}
+.gate .btns .btn{padding:10px 14px}
+.gate textarea{margin:10px 0;min-height:64px}
+.confirm{border:1px solid var(--line-strong);background:var(--neutral-bg);border-radius:10px;padding:12px;font-size:13px;margin-top:10px;display:grid;gap:10px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>const DATA={"state": {"schema": "opskeep.project-gate/state@1", "project": {"name": "Together 2 Thrive website", "slug": "together-2-thrive", "one_liner": "First website for Together 2 Thrive, a maternal mental health and postpartum support group for Black mothers in Ghana.", "created": "2026-12-07"}, "intent": [{"label": "Product", "value": "Small multi-page nonprofit website"}, {"label": "Primary user", "value": "Mothers (pregnant and postpartum) and the families around them, mostly in and around Tarkwa, Ghana"}, {"label": "Secondary users", "value": "Nurses, clinics, churches, partners, funders and volunteers"}, {"label": "Usage", "value": "Occasional; often arriving from a social post, banner or radio mention"}, {"label": "Primary job", "value": "Recognise postpartum struggles as common and treatable, then reach Together 2 Thrive in one tap"}, {"label": "Platform", "value": "Mobile-first responsive website, light pages for mobile data"}], "character": [{"trait": "Warm", "score": 95}, {"trait": "Trustworthy", "score": 90}, {"trait": "Hopeful", "score": 80}, {"trait": "Community-rooted", "score": 85}, {"trait": "Clinical", "score": 20}], "decisions": [{"id": "PG-001", "area": "strategy", "title": "Constraint", "status": "INFERRED", "value": "Mothers who are struggling after birth can only find Together 2 Thrive through a phone number on a banner or a social account; there is nowhere that names the symptoms, says help exists, and shows how to reach them.", "rationale": "Banners and flyers list only a phone, Gmail and social handles; no website exists (client README)."}, {"id": "PG-002", "area": "strategy", "title": "The bet", "status": "PROPOSED", "value": "Mothers and referrers reach out more readily when one credible site names the symptoms and offers one-tap Call/WhatsApp; a few weeks of build; watch weekly taps on Call/WhatsApp from the Get Help page.", "rationale": "Proposed from the partnership scope; Caleb has not stated a measure.", "depends_on": ["PG-001"]}, {"id": "PG-003", "area": "project", "title": "Site scope (v1)", "status": "CONFIRMED", "confirmed_via": "interview", "value": "Pages: Home, About (mission and team), Postpartum Wellness Education programme, Events (with the 17 Oct 2026 Tarkwa outreach recap), Get Help, and Partner/Contact.", "rationale": "Scope agreed by Caleb on 24 Nov 2026 (\"ok we will do all that for them\")."}, {"id": "PG-004", "area": "project", "title": "Static site, no CMS in v1", "status": "PROPOSED", "value": "Hand-built static site (HTML/CSS with minimal JS) deployable to any static host; content edited by PrinceCaleb.dev, not by the client.", "rationale": "Small, fast, cheap to host, and no admin surface to secure; a CMS can come later.", "depends_on": ["PG-003"]}, {"id": "PG-005", "area": "users", "title": "Primary user: mothers seeking help", "status": "INFERRED", "value": "A mother (or a relative) on a phone, possibly anxious or exhausted, who needs reassurance and a way to talk to someone.", "rationale": "Mission on the banners and flyer: 'Asking for help is an act of strength... reach out'."}, {"id": "PG-006", "area": "users", "title": "Secondary user: partners and funders", "status": "INFERRED", "value": "Clinics, churches, sponsors and volunteers who need proof of credible work: the GHS Wellwoman Clinic partnership, events and the radio appearance.", "rationale": "The 17 Oct event was run with Tarkwa Municipal Hospital Wellwoman Clinic (GHS)."}, {"id": "PG-007", "area": "ux", "title": "Mobile-first", "status": "INFERRED", "value": "Design at 360px first; desktop is an enlargement, not the reference.", "rationale": "Audience arrives from WhatsApp, TikTok, Facebook and Instagram on phones.", "depends_on": ["PG-005"]}, {"id": "PG-008", "area": "ux", "title": "Get Help always one tap away", "status": "INFERRED", "value": "A persistent 'Get help' button in the header on every page, plus a sticky Call/WhatsApp bar on small screens on the Get Help page.", "rationale": "The primary job is reaching out; it should never require navigation.", "depends_on": ["PG-007"]}, {"id": "PG-009", "area": "ux", "title": "How mothers reach Together 2 Thrive", "status": "NEEDS_INPUT", "rationale": "Decides the main call-to-action on every page. Only the number 054 783 5124 and together2thrive2@gmail.com are known.", "question": "Which contact should the main 'Get help' button use?", "options": [{"value": "whatsapp_call", "label": "WhatsApp + phone call", "hint": "WhatsApp chat first, call as backup (needs the number to be on WhatsApp)"}, {"value": "call_only", "label": "Phone call only", "hint": "054 783 5124, works everywhere"}, {"value": "form", "label": "Private message form", "hint": "Sends to email; slower, needs a form service"}]}, {"id": "PG-010", "area": "screens", "title": "Home page structure", "status": "PROPOSED", "value": "Hero with real photo and mission line plus Get help; 'You are not alone' symptoms strip (excessive crying, irritability, trouble sleeping, persistent anxiety, feeling empty) with 'It is treatable'; programme pillars; latest event recap; partners strip; social links.", "rationale": "Mirrors the proven flyer: reassure, name symptoms, offer help, show credibility.", "depends_on": ["PG-003"]}, {"id": "PG-011", "area": "screens", "title": "Event recap written as past", "status": "CONFIRMED", "confirmed_via": "interview", "value": "The 17 Oct 2026 Maternal Mental Health Awareness outreach (Gaddiel Acquaah Methodist Church, Tarkwa) is shown as a recap with photos, short clips and the radio appearance, never as an upcoming event.", "rationale": "Caleb: 'the event is already past so note that'."}, {"id": "PG-012", "area": "screens", "title": "Get Help page includes safety guidance", "status": "PROPOSED", "value": "Plain-language 'signs to watch for', 'what to do today', the T2T contact, and an emergency line notice (Ghana emergency 112) for anyone at risk of harming themselves or their baby.", "rationale": "A mental health site must point people in crisis to emergency help, not only to a volunteer group.", "depends_on": ["PG-009"]}, {"id": "PG-013", "area": "screens", "title": "Donations", "status": "NEEDS_INPUT", "rationale": "Affects the nav, the partner page and whether payment details appear on the site.", "question": "Should v1 ask for donations?", "options": [{"value": "none", "label": "No donations yet", "hint": "Partner/volunteer enquiries only"}, {"value": "momo", "label": "Show Mobile Money details", "hint": "Needs the official MoMo name and number"}, {"value": "later", "label": "'Support us' page that says contact us", "hint": "No payment details on the site"}]}, {"id": "PG-014", "area": "visual", "title": "Editorial mother-and-baby imagery + real event photos", "status": "CONFIRMED", "confirmed_via": "interview", "value": "Use bespoke generated editorial photos of Black mothers and babies for the hero, programme pillars, empathy section, and pre-footer CTA (matching blackgirlsmhc.org's warm photography), paired with the team's real Tarkwa outreach and radio studio photos on the About and Events pages.", "rationale": "Explicitly requested by the user; solves the low-res WhatsApp hero image constraint while keeping real community proof on Events and About."}, {"id": "PG-015", "area": "visual", "title": "Light theme only", "status": "PROPOSED", "value": "Light theme; no dark mode in v1.", "rationale": "Marketing-style site; brand lives on light cream backgrounds."}, {"id": "PG-016", "area": "responsive", "title": "Low-bandwidth friendly", "status": "INFERRED", "value": "Compressed responsive images (AVIF/WebP), lazy-loaded media, videos load only on tap with a poster frame, home page under ~1 MB.", "rationale": "Many visitors use mobile data in Ghana.", "depends_on": ["PG-007"]}, {"id": "PG-017", "area": "accessibility", "title": "WCAG 2.2 AA baseline", "status": "PROPOSED", "value": "Keyboard operable, visible focus, 4.5:1 text contrast, alt text on every photo, captions or summaries for clips, reduced motion respected.", "rationale": "Always applies."}, {"id": "PG-018", "area": "project", "title": "English only in v1", "status": "PROPOSED", "value": "English copy in v1, written in plain, warm language; Twi/Fante translations considered later.", "rationale": "Existing banners and flyers are in English."}, {"id": "PG-019", "area": "ux", "title": "Gentle, non-judgemental tone", "status": "INFERRED", "value": "Copy speaks directly to the mother ('you'), avoids clinical jargon and blame, and repeats 'it is not a sign of weakness, it is biological, and help is available'.", "rationale": "Taken from the flyer's own wording."}, {"id": "PG-020", "area": "visual", "title": "Style reference: blackgirlsmhc.org", "status": "CONFIRMED", "confirmed_via": "interview", "value": "Follow blackgirlsmhc.org's editorial warmth: slim dark announcement bar, clean frosted top nav with a solid dark pill CTA, photo-to-cream faded hero, alternating white and warm sand bands with curved dividers, mixed sans + warm script accent headlines, full-pill buttons, pill-tabbed programme showcase, hairline FAQ accordion, and a solid black footer.", "rationale": "Explicitly chosen as the style reference by the user."}, {"id": "PG-021", "area": "project", "title": "Excluded from v1: therapists, support groups, courses", "status": "CONFIRMED", "confirmed_via": "interview", "value": "Do not include therapist directories/bios, support groups pages, or courses in v1; adopt blackgirlsmhc.org's visual style only, mapped to Together 2 Thrive's own v1 pages (Home, About, Postpartum Wellness Education, Events recap, Get Help, Partner/Contact).", "rationale": "Explicitly excluded by the user for v1."}, {"id": "PG-022", "area": "visual", "title": "Palette matched to official logo", "status": "CONFIRMED", "confirmed_via": "interview", "value": "Anchor the site palette directly to Together 2 Thrive's official logo: crisp black (#111111) for headlines, dark pill CTAs and footer; burnished logo gold (#B68635 decorative accents, darkened to #7D5817 for AA-accessible text and primary buttons); and alternating pure white (#FFFFFF) and warm cream/sand (#FAF6EF) bands.", "rationale": "Explicitly requested by the user ('match their logo')."}], "conflicts": [], "directions": [{"id": "A", "name": "Warm Gold & Ink", "tagline": "blackgirlsmhc.org's editorial warmth in Together 2 Thrive's exact logo black, burnished gold and cream.", "fit": "Combines the reference site's exact layout rhythm (slim black announcement bar, frosted header with solid black pill CTA, cream-to-photo faded hero, alternating white and warm cream bands, curved dividers, pill tabs, hairline FAQ, solid black footer) with Together 2 Thrive's exact official logo colours: crisp black, burnished gold (#B68635 / #7D5817 AA), and warm cream.", "tradeoffs": "True logo gold (#B68635) does not pass 4.5:1 for small text on white, so text/buttons use deepened antique gold (#7D5817) or crisp black while #B68635 handles borders, script accents and highlights.", "why_not": "", "preview": {"nav": "top", "density": 1, "radius": 20, "surface": "open", "serif": true, "palette": {"bg": "#faf6ef", "surface": "#ffffff", "accent": "#7d5817", "ink": "#111111", "line": "#ebe2d2"}}, "foundation": {"Theme": "Light, alternating pure white (#ffffff) and warm cream (#faf6ef) with solid black (#111111) footer", "Navigation": "Slim black announcement bar + sticky frosted top bar with solid black 'Get help' pill", "Content width": "Full-bleed colour bands, 1200px max content, 65ch reading measure", "Density": "Airy, editorial", "Corner radius": "100px full-pill buttons & tabs, 16px cards, circular portraits", "Typography": "DM Sans (headings & body) + warm script accent (Satisfy/Caveat) in logo gold on key words", "Primary interaction": "Photo-faded hero + pill-tabbed programme switcher + one-tap Call/WhatsApp", "Mobile strategy": "Mobile-first, full parity", "Animation": "Gentle fade/rise on scroll, respects reduced motion", "Icons": "Lucide (clean hairline)"}, "tokens": {"color": {"bg": "#faf6ef", "surface": "#ffffff", "border": "#ebe2d2", "text": "#111111", "muted": "#594f43", "primary": "#7d5817", "primary_contrast": "#ffffff", "success": "#2f6b3a", "warning": "#7a4a00", "danger": "#a11d12"}, "radius": {"sm": 8, "md": 16, "lg": 9999}, "font": {"sans": "DM Sans, system-ui, sans-serif", "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"}, "space": {"unit": 4}, "density": {"section_padding": 88}}}, {"id": "B", "name": "Clay & Ink Editorial", "tagline": "Closest to blackgirlsmhc.org: warm clay, alabaster and crisp black.", "fit": "Mirrors the reference site's exact palette \u2014 crisp white and warm alabaster bands, terracotta-clay accents (deepened to #7a4f38 for AA contrast), bold black pill CTAs and black hairline accordions \u2014 giving an elevated, modern therapy-collective feel.", "tradeoffs": "Lighter and slightly softer than Together 2 Thrive's darker chocolate-and-gold print banners, so the logo will sit as a distinct mark rather than driving the whole palette.", "why_not": "Matches the reference site almost 1:1, but pulls slightly away from Together 2 Thrive's existing chocolate and gold brand identity.", "preview": {"nav": "top", "density": 1, "radius": 16, "surface": "elevated", "serif": true, "palette": {"bg": "#faf8f6", "surface": "#ffffff", "accent": "#7a4f38", "ink": "#141210", "line": "#e6dfd9"}}, "foundation": {"Theme": "Light alabaster (#faf8f6) and white bands, solid #000000 footer", "Navigation": "Black announcement bar + translucent white top bar + black pill CTA", "Content width": "Full-bleed bands, 1200px content", "Density": "Airy", "Corner radius": "100px pills, 16px soft-shadow cards, circular portraits", "Typography": "Cabin / DM Sans + brush script accent", "Primary interaction": "Tabbed areas-we-support panel + pill CTAs + hairline FAQ", "Mobile strategy": "Mobile-first, full parity", "Animation": "Subtle hover and reveal transitions", "Icons": "Lucide"}, "tokens": {"color": {"bg": "#faf8f6", "surface": "#ffffff", "border": "#e6dfd9", "text": "#141210", "muted": "#5c524a", "primary": "#7a4f38", "primary_contrast": "#ffffff", "success": "#2f6b3a", "warning": "#7a4a00", "danger": "#a11d12"}, "radius": {"sm": 8, "md": 16, "lg": 9999}, "font": {"sans": "DM Sans, system-ui, sans-serif", "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"}, "space": {"unit": 4}, "density": {"section_padding": 88}}}, {"id": "C", "name": "Heritage Clean", "tagline": "Same warm banded layout, no script \u2014 crisp serif & sans.", "fit": "Keeps blackgirlsmhc.org's alternating white/sand bands, curved dividers, pill CTAs and black footer, but swaps the brush script for an editorial italic serif (Fraunces) paired with chocolate brown for maximum legibility across every screen.", "tradeoffs": "Less hand-lettered intimacy than the reference site; reads slightly more like a classic editorial publication.", "why_not": "Very legible and dignified, but drops the personal, handwritten warmth that makes blackgirlsmhc.org feel welcoming.", "preview": {"nav": "top", "density": 2, "radius": 14, "surface": "flat", "serif": true, "palette": {"bg": "#f7f3ed", "surface": "#ffffff", "accent": "#4a2e1b", "ink": "#1c1714", "line": "#e2d8cc"}}, "foundation": {"Theme": "Light warm parchment and white, dark espresso footer", "Navigation": "Top bar with solid dark pill CTA", "Content width": "Full-bleed bands, 1160px content", "Density": "Medium-airy", "Corner radius": "100px pills, 14px cards", "Typography": "Fraunces (italic display) + DM Sans (body)", "Primary interaction": "Tabbed programme cards + direct contact CTAs", "Mobile strategy": "Mobile-first, full parity", "Animation": "Minimal, functional only", "Icons": "Lucide"}, "tokens": {"color": {"bg": "#f7f3ed", "surface": "#ffffff", "border": "#e2d8cc", "text": "#1c1714", "muted": "#5a4f46", "primary": "#4a2e1b", "primary_contrast": "#ffffff", "success": "#2f6b3a", "warning": "#7a4a00", "danger": "#a11d12"}, "radius": {"sm": 6, "md": 14, "lg": 9999}, "font": {"sans": "DM Sans, system-ui, sans-serif", "mono": "ui-monospace, SFMono-Regular, Menlo, monospace"}, "space": {"unit": 4}, "density": {"section_padding": 80}}}], "selected_direction": null, "risks": [{"id": "R-01", "severity": "high", "text": "People in crisis may land on the site; emergency guidance (112) and the hotline details must be verified with the team before launch."}, {"id": "R-02", "severity": "med", "text": "Source photos and videos are WhatsApp-compressed; hero images may look soft on large screens until originals are supplied."}, {"id": "R-03", "severity": "med", "text": "Logo exists only as a JPEG on white; a transparent PNG/SVG is needed for clean placement on cream backgrounds."}, {"id": "R-04", "severity": "low", "text": "Video talks are mostly in Fante/Twi without transcripts, so clips can only carry short English summaries for now."}, {"id": "R-05", "severity": "med", "text": "Identifiable photos of attendees at a mental health event: confirm consent before publishing faces."}], "assumptions": [{"id": "AS-01", "text": "Contact details on the banners (054 783 5124, together2thrive2@gmail.com, 'Together 2 Thrive' on Facebook, TikTok, Instagram) are current."}, {"id": "AS-02", "text": "No domain is registered yet; the site is built domain-agnostic and the domain is chosen later."}, {"id": "AS-03", "text": "Team names and bios are not yet supplied; About page uses group photos and mission copy until they are."}, {"id": "AS-04", "text": "The '1 in 5 mothers' statistic on the flyer (2024 review of Ghanaian studies) may be quoted with that attribution."}], "gate": {"status": "not_approved", "history": []}, "strategy": {"constraint": {"statement": "Mothers who are struggling after birth can only find Together 2 Thrive through a phone number on a banner or a social account; there is nowhere that names the symptoms, says help exists, and shows how to reach them.", "evidence": "Banners, flyer and roll-up list only a phone number, a Gmail address and social handles; the client has no website (client README, 24 Nov 2026)."}, "forces": {"push": "Isolation, stigma and symptoms (crying, anxiety, sleeplessness) that mothers and families do not recognise as postpartum depression.", "pull": "A trusted, private place that says 'this is common, it is treatable, and here is who to talk to'.", "anxiety": "Fear of being judged or seen, privacy of their story, cost, and mobile data use.", "habit": "WhatsApp, Facebook and TikTok, word of mouth through churches, clinics and radio."}, "existing_assets": ["Official logo and established brown, gold and cream brand on banners, flyer and polos", "Photos and video from the 17 Oct 2026 Tarkwa outreach", "Radio studio appearance with nurses (photos and clips)", "Postpartum Wellness Education programme: mental health support, breastfeeding guidance, community and connection, nutrition and self-care", "Partnership with Tarkwa Municipal Hospital Wellwoman Clinic (Ghana Health Service)", "Phone, Gmail and social accounts", "PrinceCaleb.dev as creative and technology partner"], "bet": {"belief": "mothers and the people around them will reach out sooner when one credible site names the symptoms and gives a one-tap way to get help", "wager": "a few weeks", "expected_outcome": "more mothers contacting Together 2 Thrive and more partner and volunteer enquiries", "leading_indicator": "weekly taps on Call/WhatsApp from the site"}, "outcomes": ["Mothers recognise postpartum symptoms and know help exists", "Mothers can contact Together 2 Thrive in one tap from any page", "Partners and funders see credible proof of work before they get in touch"]}}, "base_hash": "0436fa1ea86799e2"};</script>
+<script>
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+function lum(hex) {
+  const h = String(hex).replace('#', '');
+  const f = h.length === 3 ? h.split('').map(c => c + c).join('') : h;
+  const v = [0, 2, 4].map(i => parseInt(f.substr(i, 2), 16) / 255).map(c => c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4));
+  return .2126 * v[0] + .7152 * v[1] + .0722 * v[2];
+}
+
+/* Wireframe preview drawn from a small spec: nav, density(1-3), radius, surface, palette, serif/mono, title */
+function miniPreview(s) {
+  s = s || {};
+  const P = Object.assign({bg:'#f6f7f9', surface:'#ffffff', accent:'#2f6feb', ink:'#1b1f24', line:'#dfe3e8'}, s.palette || {});
+  const W = 200, H = 125;
+  const r = Math.max(0, Math.min(s.radius == null ? 6 : s.radius, 14));
+  const nav = s.nav || 'top', dens = s.density || 2, surf = s.surface || 'flat';
+  const f = (x, y, w, h, fill, o) => {
+    o = o || {};
+    return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r || 0}" fill="${fill}"` +
+      (o.stroke ? ` stroke="${o.stroke}" stroke-width="1"` : '') + (o.op != null ? ` opacity="${o.op}"` : '') + '/>';
+  };
+  let g = f(0, 0, W, H, P.bg, {r: 6});
+  let x0 = 10, y0 = 10, x1 = W - 10, y1 = H - 10;
+  if (nav === 'sidebar') {
+    g += f(0, 0, 36, H, P.surface, {stroke: P.line}) + f(8, 10, 10, 10, P.accent, {r: 3});
+    for (let i = 0; i < 5; i++) g += f(8, 30 + i * 13, 20, 5, P.ink, {r: 2, op: i === 1 ? .9 : .25});
+    x0 = 46;
+  } else if (nav === 'top') {
+    g += f(0, 0, W, 18, P.surface, {stroke: P.line}) + f(8, 5, 8, 8, P.accent, {r: 3});
+    for (let i = 0; i < 3; i++) g += f(60 + i * 22, 7, 16, 4, P.ink, {r: 2, op: i === 0 ? .9 : .25});
+    y0 = 26;
+  } else if (nav === 'tabs') {
+    g += f(0, H - 20, W, 20, P.surface, {stroke: P.line});
+    for (let i = 0; i < 4; i++) g += f(24 + i * 40, H - 13, 10, 6, i === 0 ? P.accent : P.ink, {r: 2, op: i === 0 ? 1 : .3});
+    y1 = H - 28;
+  }
+  const font = s.serif ? 'Georgia,serif' : (s.mono ? 'ui-monospace,Menlo,monospace' : 'system-ui,sans-serif');
+  g += `<text x="${x0}" y="${y0 + 11}" font-family="${font}" font-size="12" font-weight="700" fill="${P.ink}">${esc((s.title || 'Aa').slice(0, 14))}</text>`;
+  g += f(x1 - 26, y0 + 1, 26, 10, P.accent, {r: Math.min(r, 5)});
+  const cy = y0 + 20, ch = y1 - cy;
+  if (dens === 3) {
+    const n = Math.max(3, Math.floor(ch / 11));
+    for (let i = 0; i < n; i++) {
+      const y = cy + i * 11;
+      g += f(x0, y, x1 - x0, 9, i === 0 ? P.line : P.surface, {r: Math.min(r, 3), stroke: P.line});
+      g += f(x0 + 4, y + 3, 18 + ((i * 7) % 14), 3, P.ink, {r: 1, op: .55}) + f(x0 + 70, y + 3, 24, 3, P.ink, {r: 1, op: .25});
+      g += f(x1 - 24, y + 3, 14, 3, P.accent, {r: 1, op: i % 2 ? .5 : .9});
+    }
+  } else {
+    const cols = dens === 2 ? 3 : 2, gap = dens === 2 ? 6 : 10, rows = dens === 2 ? 2 : 1;
+    const cw = (x1 - x0 - gap * (cols - 1)) / cols, h = (ch - (rows - 1) * gap) / rows;
+    for (let rr = 0; rr < rows; rr++) for (let c = 0; c < cols; c++) {
+      const x = x0 + c * (cw + gap), y = cy + rr * (h + gap);
+      if (surf === 'elevated') g += f(x, y + 2, cw, h, '#000', {r: r, op: .12}) + f(x, y, cw, h, P.surface, {r: r});
+      else if (surf === 'open') g += f(x, y, cw, 2, P.ink, {op: .6});
+      else g += f(x, y, cw, h, P.surface, {r: r, stroke: P.line});
+      g += f(x + 6, y + 8, cw * .5, 3, P.ink, {r: 1, op: .7}) + f(x + 6, y + 15, cw * .75, 3, P.ink, {r: 1, op: .25});
+      if (h > 34) g += f(x + 6, y + h - 14, cw * .3, 6, P.accent, {r: Math.min(r, 3)});
+    }
+  }
+  return `<svg class="mini" viewBox="0 0 ${W} ${H}" role="img" aria-label="Layout preview">${g}</svg>`;
+}
+
+/* Result hand-off: always selectable text + copy + download, because sandboxes may block either. */
+function resultPanel(obj, o) {
+  const txt = JSON.stringify(obj);
+  return `<section class="result" aria-live="polite"><h3>${esc(o.title)}</h3><p class="hint">${esc(o.lead)}</p>` +
+    `<textarea id="result-json" readonly rows="6" aria-label="Response to paste back to Claude">${esc(txt)}</textarea>` +
+    `<div class="row"><button type="button" class="btn primary" data-a="copy">Copy</button>` +
+    `<button type="button" class="btn" data-a="download" data-f="${esc(o.filename)}">Download .json</button></div>` +
+    `<p class="hint" id="copy-hint" style="margin-top:8px"></p></section>`;
+}
+function hintMsg(m) { const e = $('#copy-hint'); if (e) e.textContent = m; }
+async function copyResult() {
+  const t = $('#result-json'); if (!t) return;
+  try { await navigator.clipboard.writeText(t.value); hintMsg('Copied. Paste it back to Claude.'); }
+  catch (e) { t.focus(); t.select(); try { document.execCommand('copy'); hintMsg('Copied. Paste it back to Claude.'); } catch (_) { hintMsg('Select the text above and copy it.'); } }
+}
+function downloadResult(name) {
+  try {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([$('#result-json').value], {type: 'application/json'}));
+    a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    hintMsg('Downloaded. If nothing saved, copy the text instead.');
+  } catch (e) { hintMsg('Download is blocked here. Copy the text instead.'); }
+}
+
+</script>
+<script>
+const S = DATA.state, H = DATA.base_hash, KEY = 'pg-dash:' + H;
+const LABEL = {CONFIRMED:'Confirmed', INFERRED:'Inferred', PROPOSED:'Proposed', NEEDS_INPUT:'Needs input', REJECTED:'Rejected', SUPERSEDED:'Superseded'};
+const AREAS = [['strategy','The problem & the bet'],['project','Project'],['users','Users & jobs'],['ux','UX decisions'],['screens','Screen architecture'],['visual','Visual direction'],['responsive','Responsive strategy'],['accessibility','Accessibility']];
+const W = {CONFIRMED:1, INFERRED:.75, PROPOSED:.5, NEEDS_INPUT:0, REJECTED:0};
+
+let edits = {}, selDir = S.selected_direction || null, notes = '', editing = null, confirming = false, result = null;
+const openDirs = new Set();
+(function () { const s = store.get(KEY); if (s) { edits = s.edits || {}; selDir = s.selDir || selDir; notes = s.notes || ''; } })();
+const persist = () => store.set(KEY, {edits, selDir, notes});
+
+const eff = d => Object.assign({}, d, edits[d.id] || {});
+const decs = () => S.decisions.map(eff);
+function counts() { const c = {CONFIRMED:0,INFERRED:0,PROPOSED:0,NEEDS_INPUT:0,REJECTED:0,SUPERSEDED:0}; decs().forEach(d => c[d.status]++); return c; }
+function readiness(c) {
+  const active = c.CONFIRMED + c.INFERRED + c.PROPOSED + c.NEEDS_INPUT + c.REJECTED;
+  if (!active) return 0;
+  return Math.round(Object.keys(W).reduce((s, k) => s + W[k] * c[k], 0) / active * 100);
+}
+function conflicts() {
+  const m = Object.fromEntries(decs().map(d => [d.id, d])), live = x => x && !['REJECTED', 'SUPERSEDED'].includes(x.status);
+  return (S.conflicts || []).filter(c => live(m[c.a]) && live(m[c.b]));
+}
+function blockers() {
+  const c = counts(), b = [];
+  if (c.NEEDS_INPUT) b.push(`${c.NEEDS_INPUT} decision${c.NEEDS_INPUT > 1 ? 's' : ''} still need your input`);
+  if (c.REJECTED) b.push(`${c.REJECTED} rejected: use Request Changes so I can replace ${c.REJECTED > 1 ? 'them' : 'it'}`);
+  const cf = conflicts().length; if (cf) b.push(`${cf} unresolved conflict${cf > 1 ? 's' : ''}`);
+  if (!selDir) b.push('Pick a design direction');
+  return b;
+}
+const pill = s => `<span class="pill s-${s}">${LABEL[s]}</span>`;
+const dirName = id => (S.directions.find(x => x.id === id) || {}).name || '';
+
+/* ---------- pieces ---------- */
+function header(c, pct) {
+  return `<div class="head"><div><div class="eyebrow">Opskeep · Project Gate</div><h1>${esc(S.project.name)}</h1>` +
+    (S.project.one_liner ? `<p class="sub">${esc(S.project.one_liner)}</p>` : '') + `</div>` +
+    `<div class="ready"><div class="big"><span>${pct}%</span><small>READY</small></div>` +
+    `<div class="meter" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>` +
+    `<div class="counts">${['CONFIRMED','INFERRED','PROPOSED','NEEDS_INPUT'].map(k => `<span class="pill s-${k}">${c[k]} ${LABEL[k].toLowerCase()}</span>`).join('')}` +
+    `<span class="pill ${conflicts().length ? 's-REJECTED' : 's-PROPOSED'}">${conflicts().length} conflicts</span></div></div></div>`;
+}
+function reopenBanner() {
+  const g = S.gate || {};
+  if (g.status !== 'reopened' || !(g.reopened || []).length) return '';
+  return `<div class="banner"><b>Reopened.</b> ${g.reopened.length} decision${g.reopened.length > 1 ? 's' : ''} affected by a change (${esc(g.reopened.join(', '))}). Everything else stays as approved.</div>`;
+}
+function strategyBlock() {
+  const st = S.strategy; if (!st) return '';
+  const c = st.constraint || {}, b = st.bet || {}, f = st.forces || {};
+  const rejected = S.directions.filter(x => x.id !== selDir);
+  const forces = ['push', 'pull', 'anxiety', 'habit'].filter(k => f[k]);
+  return `<section class="blk"><h2>The problem &amp; the bet</h2>` +
+    `<p style="font-size:17px;font-weight:650;margin:0 0 6px">${esc(c.statement || '')}</p>` +
+    (c.evidence ? `<p class="hint" style="margin:0 0 14px">Evidence: ${esc(c.evidence)}</p>` : '<p class="hint" style="margin:0 0 14px">No evidence recorded yet.</p>') +
+    (forces.length ? `<dl class="kv">${forces.map(k => `<dt>${k[0].toUpperCase() + k.slice(1)}</dt><dd>${esc(f[k])}</dd>`).join('')}</dl>` : '') +
+    `<h3 class="area-h">Already working or existing</h3><p style="margin:0">${(st.existing_assets || []).map(esc).join('; ')}</p>` +
+    `<h3 class="area-h">The bet</h3><p style="margin:0">We believe ${esc(b.belief || '')}, so we are betting <b>${esc(b.wager || '')}</b> that this produces ${esc(b.expected_outcome || '')}. We will watch ${esc(b.leading_indicator || '')}.</p>` +
+    `<h3 class="area-h">Outcomes</h3><ul style="margin:0;padding-left:18px">${(st.outcomes || []).map(o => `<li>${esc(o)}</li>`).join('')}</ul>` +
+    (rejected.length ? `<h3 class="area-h">Paths considered${selDir ? ' and not chosen' : ''}</h3><ul style="margin:0;padding-left:18px">${rejected.map(x => `<li><b>${esc(x.name)}</b>: ${esc(x.why_not || x.tradeoffs)}</li>`).join('')}</ul>` : '') +
+    `</section>`;
+}
+function intentBlock() {
+  return `<section class="blk"><h2>Project intent</h2><dl class="kv">${(S.intent || []).map(r => `<dt>${esc(r.label)}</dt><dd>${esc(r.value)}</dd>`).join('')}</dl></section>`;
+}
+function characterBlock() {
+  if (!(S.character || []).length) return '';
+  return `<section class="blk"><h2>Product character</h2>${S.character.map(t =>
+    `<div class="trait"><span>${esc(t.trait)}</span><div class="meter" role="img" aria-label="${esc(t.trait)} ${t.score} percent"><i style="width:${t.score}%"></i></div><b>${t.score}%</b></div>`).join('')}</section>`;
+}
+function needBlock() {
+  const ns = decs().filter(d => d.status === 'NEEDS_INPUT');
+  if (!ns.length) return '';
+  return `<section class="blk block-need"><h2>Blocking decisions · ${ns.length}</h2>${ns.map(d => `<div class="need"><span class="pill s-NEEDS_INPUT">Needs input</span> <span class="mono hint">${d.id}</span>` +
+    `<h3>${esc(d.question || d.title)}</h3>${d.rationale ? `<p class="hint">${esc(d.rationale)}</p>` : ''}` +
+    (d.reopened_because ? `<p class="hint">Reopened: ${esc(d.reopened_because)}</p>` : '') +
+    (d.options && d.options.length
+      ? `<div class="opts">${d.options.map(o => `<button type="button" class="opt" data-a="choose" data-id="${d.id}" data-v="${esc(o.value)}" data-l="${esc(o.label)}"><b>${esc(o.label)}</b>${o.hint ? `<small>${esc(o.hint)}</small>` : ''}</button>`).join('')}</div>`
+      : `<textarea id="ed-${d.id}" placeholder="Your answer" aria-label="${esc(d.title)}"></textarea><button type="button" class="btn primary sm" data-a="save-free" data-id="${d.id}">Save answer</button>`) +
+    `</div>`).join('')}</section>`;
+}
+function actions(d, changed) {
+  const b = (a, l, cls) => `<button type="button" class="btn sm ${cls || ''}" data-a="${a}" data-id="${d.id}">${l}</button>`;
+  let r = '';
+  if (d.status === 'INFERRED' || d.status === 'PROPOSED') r = b('confirm', 'Confirm', 'primary') + b('edit', 'Change') + b('reject', 'Reject', 'danger');
+  else if (d.status === 'CONFIRMED') r = b('edit', 'Change') + (changed ? b('reset', 'Undo') : '');
+  else if (d.status === 'REJECTED') r = b('reset', 'Reconsider');
+  return r ? `<div class="row">${r}</div>` : '';
+}
+function editor(d) {
+  return `<div class="row" style="align-items:stretch;flex-direction:column;gap:8px;margin-top:8px">` +
+    (d.options && d.options.length ? `<div class="opts">${d.options.map(o => `<button type="button" class="opt" data-a="choose" data-id="${d.id}" data-v="${esc(o.value)}" data-l="${esc(o.label)}"><b>${esc(o.label)}</b>${o.hint ? `<small>${esc(o.hint)}</small>` : ''}</button>`).join('')}</div>` : '') +
+    `<textarea id="ed-${d.id}" aria-label="Edit ${esc(d.title)}">${esc(d.value)}</textarea>` +
+    `<div class="row"><button type="button" class="btn primary sm" data-a="save-edit" data-id="${d.id}">Save change</button><button type="button" class="btn sm" data-a="cancel-edit">Cancel</button></div></div>`;
+}
+function decRow(d) {
+  const changed = !!edits[d.id];
+  return `<li class="dec ${d.status === 'SUPERSEDED' ? 'muted' : ''} ${changed ? 'changed' : ''}" id="${d.id}"><div class="dec-head"><span class="mono id">${d.id}</span><span class="dec-title">${esc(d.title)}</span>${pill(d.status)}</div>` +
+    `<div class="dec-val">${esc(d.value)}</div>${d.rationale ? `<div class="dec-why">${esc(d.rationale)}</div>` : ''}` +
+    (editing === d.id ? editor(d) : actions(d, changed)) + `</li>`;
+}
+function decisionsBlock() {
+  const all = decs().filter(d => d.status !== 'NEEDS_INPUT');
+  const html = AREAS.map(([k, label]) => {
+    const rows = all.filter(d => d.area === k && d.status !== 'SUPERSEDED');
+    return rows.length ? `<h3 class="area-h">${label}</h3><ul class="decs">${rows.map(decRow).join('')}</ul>` : '';
+  }).join('');
+  const sup = all.filter(d => d.status === 'SUPERSEDED');
+  return `<section class="blk"><h2>Decisions</h2>${html}${sup.length ? `<h3 class="area-h">Superseded</h3><ul class="decs">${sup.map(decRow).join('')}</ul>` : ''}</section>`;
+}
+function conflictBlock() {
+  const cf = conflicts(); if (!cf.length) return '';
+  return `<section class="blk block-need"><h2>Conflicts · ${cf.length}</h2>${cf.map(c => `<p class="need"><span class="mono">${c.a} ↔ ${c.b}</span><br>${esc(c.text)}<br><span class="hint">Reject or change one of them above to resolve.</span></p>`).join('')}</section>`;
+}
+function dirCard(x) {
+  const sel = selDir === x.id, open = openDirs.has(x.id), col = (x.tokens && x.tokens.color) || {};
+  return `<article class="dir ${sel ? 'sel' : ''}"><div class="stage">${miniPreview(Object.assign({title: S.project.name}, x.preview))}</div>` +
+    `<div class="dir-top"><span class="mono hint">${x.id}</span><h3>${esc(x.name)}</h3>${sel ? '<span class="pill s-CONFIRMED">Selected</span>' : ''}</div><p>${esc(x.tagline)}</p>` +
+    (open ? `<div class="detail"><p>${esc(x.fit)}</p><div class="swatchrow" aria-label="Palette">${['bg','surface','primary','text'].map(k => col[k] ? `<i style="background:${esc(col[k])}" title="${k} ${esc(col[k])}"></i>` : '').join('')}</div>` +
+      `<dl>${Object.entries(x.foundation).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl><p><b>Trade-off:</b> ${esc(x.tradeoffs)}</p></div>` : '') +
+    `<div class="row"><button type="button" class="btn ${sel ? '' : 'primary'}" data-a="select-dir" data-id="${x.id}" aria-pressed="${sel}">${sel ? 'Selected' : 'Select direction'}</button>` +
+    `<button type="button" class="btn" data-a="toggle-dir" data-id="${x.id}" aria-expanded="${open}">${open ? 'Hide details' : 'Explore direction'}</button></div></article>`;
+}
+function directionsBlock() {
+  return `<section class="blk"><h2>Design directions</h2><div class="dirs">${S.directions.map(dirCard).join('')}</div></section>`;
+}
+function foundationBlock() {
+  const x = S.directions.find(d => d.id === selDir);
+  return `<section class="blk"><h2>Foundation${x ? ' · ' + esc(x.name) : ''}</h2>` +
+    (x ? `<table class="found">${Object.entries(x.foundation).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join('')}</table>` : '<p class="hint">Select a direction to see its foundation.</p>') + '</section>';
+}
+function riskBlock() {
+  const rs = S.risks || [], as = S.assumptions || [];
+  if (!rs.length && !as.length) return '';
+  return `<section class="blk"><h2>Risks &amp; assumptions</h2>` +
+    rs.map(r => `<div class="risk"><span class="pill ${r.severity === 'high' ? 's-REJECTED' : r.severity === 'low' ? 's-PROPOSED' : 's-NEEDS_INPUT'}">${esc(r.severity || 'med')}</span><span>${esc(r.text)}</span></div>`).join('') +
+    as.map(a => `<div class="risk"><span class="pill s-INFERRED">assumed</span><span>${esc(a.text)}</span></div>`).join('') + '</section>';
+}
+function approvalRail() {
+  const bl = blockers(), c = counts(), unrev = c.INFERRED + c.PROPOSED;
+  return `<div class="gate ${result && result.action === 'approve_project_gate' ? 'ok' : ''}"><div class="eyebrow">Project gate</div>` +
+    `<div class="state">${result && result.action === 'approve_project_gate' ? 'APPROVAL SUBMITTED' : '⚠ NOT APPROVED'}</div>` +
+    `<p class="fine">${result && result.action === 'approve_project_gate' ? 'Not recorded until Claude validates and applies it.' : 'Approving authorises the design direction only, not implementation.'}</p>` +
+    (bl.length ? `<ul>${bl.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : '') +
+    `<label class="hint" for="notes">Notes for Claude (optional)</label><textarea id="notes" placeholder="Anything to add or change">${esc(notes)}</textarea>` +
+    `<div class="btns"><button type="button" class="btn primary" data-a="ask-approve" ${bl.length ? 'disabled' : ''}>Approve Project Gate</button>` +
+    `<button type="button" class="btn" data-a="submit" data-act="request_changes">Request Changes</button>` +
+    `<button type="button" class="btn" data-a="submit" data-act="explore_alternative">Explore Alternative</button></div>` +
+    (confirming ? `<div class="confirm"><span>Approve <b>${esc(dirName(selDir))}</b> for <b>${esc(S.project.name)}</b>?` +
+      (unrev ? ` ${unrev} inferred/proposed decision${unrev > 1 ? 's' : ''} will be confirmed by approving.` : '') + ` Implementation stays locked until the security gate passes.</span>` +
+      `<div class="row"><button type="button" class="btn primary sm" data-a="submit" data-act="approve_project_gate">Yes, approve</button><button type="button" class="btn sm" data-a="cancel-approve">Cancel</button></div></div>` : '') +
+    (result ? resultPanel(result, {title: {approve_project_gate: 'Approval ready', request_changes: 'Change request ready', explore_alternative: 'Alternative request ready'}[result.action], lead: 'Copy this and paste it back into the chat with Claude, or download it.', filename: 'gate-response.json'}) : '') + '</div>';
+}
+
+function render() {
+  const c = counts();
+  $('#app').innerHTML = header(c, readiness(c)) + reopenBanner() +
+    `<div class="layout"><div>${strategyBlock()}${intentBlock()}${characterBlock()}${needBlock()}${conflictBlock()}${directionsBlock()}${foundationBlock()}${decisionsBlock()}${riskBlock()}</div><aside class="rail">${approvalRail()}</aside></div>`;
+  if (editing) { const t = $('#ed-' + editing); if (t) t.focus(); }
+}
+
+/* ---------- actions ---------- */
+function setEdit(id, patch) { edits[id] = Object.assign({}, edits[id] || {}, patch); result = null; confirming = false; persist(); }
+function buildResponse(action) {
+  const changes = [];
+  Object.entries(edits).forEach(([id, e]) => {
+    const base = S.decisions.find(d => d.id === id); if (!base) return;
+    if (e.status !== base.status || (e.value != null && e.value !== base.value)) {
+      const ch = {id, status: e.status, value: e.value != null ? e.value : base.value};
+      if (e.choice) ch.choice = e.choice; changes.push(ch);
+    }
+  });
+  return {schema: 'opskeep.project-gate/response@1', project: S.project.slug, base_hash: H, action, selected_direction: selDir, changes, notes: notes.trim(), submitted_at: new Date().toISOString()};
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-a]'); if (!t) return;
+  const a = t.dataset.a, id = t.dataset.id;
+  if (a === 'copy') return copyResult();
+  if (a === 'download') return downloadResult(t.dataset.f);
+  if (a === 'confirm') setEdit(id, {status: 'CONFIRMED'});
+  else if (a === 'reject') setEdit(id, {status: 'REJECTED'});
+  else if (a === 'reset') { delete edits[id]; result = null; persist(); }
+  else if (a === 'edit') editing = id;
+  else if (a === 'cancel-edit') editing = null;
+  else if (a === 'save-edit') { const v = $('#ed-' + id).value.trim(); if (v) setEdit(id, {status: 'CONFIRMED', value: v}); editing = null; }
+  else if (a === 'save-free') { const v = $('#ed-' + id).value.trim(); if (!v) return; setEdit(id, {status: 'CONFIRMED', value: v}); }
+  else if (a === 'choose') { setEdit(id, {status: 'CONFIRMED', value: t.dataset.l, choice: t.dataset.v}); editing = null; }
+  else if (a === 'select-dir') { selDir = id; result = null; confirming = false; persist(); }
+  else if (a === 'toggle-dir') { openDirs.has(id) ? openDirs.delete(id) : openDirs.add(id); }
+  else if (a === 'ask-approve') confirming = true;
+  else if (a === 'cancel-approve') confirming = false;
+  else if (a === 'submit') { if (t.dataset.act === 'approve_project_gate' && blockers().length) return; confirming = false; result = buildResponse(t.dataset.act); }
+  else return;
+  render();
+  if (result && (a === 'submit')) { const r = $('#result-json'); if (r) r.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+});
+document.addEventListener('input', e => { if (e.target.id === 'notes') { notes = e.target.value; result = null; persist(); } });
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,353 @@
+schema_version: "2.3"
+baseline_version: "1.0.0"
+record_digest: "e6f204dd43926348394f2741dc296dea80b5cc9cb7f3c807423d4a18204a0cd3"
+
+project:
+  id: "PRJ-T2T-001"
+  name: "Together 2 Thrive website"
+  purpose: "Static mobile-first maternal mental health and postpartum support website for Black mothers in Ghana, hosted on Namecheap static web hosting."
+  owner: "PrinceCaleb.dev (Caleb)"
+  intake:
+    constraint:
+      statement: "Mothers who are struggling after birth can only find Together 2 Thrive through a phone number on a banner or a social account; there is nowhere that names the symptoms, says help exists, and shows how to reach them."
+      evidence: "Banners, flyer and roll-up list only a phone number, a Gmail address and social handles; the client has no website (client README, 24 Nov 2026)."
+    forces:
+      push: "Isolation, stigma and symptoms (crying, anxiety, sleeplessness) that mothers and families do not recognise as postpartum depression."
+      pull: "A trusted, private place that says 'this is common, it is treatable, and here is who to talk to'."
+      anxiety: "Fear of being judged or seen, privacy of their story, cost, and mobile data use."
+      habit: "WhatsApp, Facebook and TikTok, word of mouth through churches, clinics and radio."
+    existing_assets:
+      - "Official logo and established brown, gold and cream brand on banners, flyer and polos"
+      - "Photos and video from the 17 Oct 2026 Tarkwa outreach"
+      - "Radio studio appearance with nurses (photos and clips)"
+      - "Postpartum Wellness Education programme: mental health support, breastfeeding guidance, community and connection, nutrition and self-care"
+      - "Partnership with Tarkwa Municipal Hospital Wellwoman Clinic (Ghana Health Service)"
+      - "Phone, Gmail and social accounts"
+      - "PrinceCaleb.dev as creative and technology partner"
+    bet:
+      belief: "mothers and the people around them will reach out sooner when one credible site names the symptoms and gives a one-tap way to get help"
+      wager: "a few weeks"
+      expected_outcome: "more mothers contacting Together 2 Thrive and more partner and volunteer enquiries"
+      leading_indicator: "weekly taps on Call/WhatsApp from the site"
+    outcomes:
+      - "Mothers recognise postpartum symptoms and know help exists"
+      - "Mothers can contact Together 2 Thrive in one tap from any page"
+      - "Partners and funders see credible proof of work before they get in touch"
+    rejected_options:
+      - option: "Clay & Ink Editorial: Closest to blackgirlsmhc.org: warm clay, alabaster and crisp black."
+        reason: "Matches the reference site almost 1:1, but pulls slightly away from Together 2 Thrive's existing chocolate and gold brand identity."
+      - option: "Heritage Clean: Same warm banded layout, no script — crisp serif & sans."
+        reason: "Very legible and dignified, but drops the personal, handwritten warmth that makes blackgirlsmhc.org feel welcoming."
+  regulatory_context:
+    - regime: "Ghana Data Protection Act, 2012 (Act 843)"
+      status: "NOT_APPLICABLE"
+      notes: "v1 is a static public informational site that collects, stores, and processes zero visitor personal data, cookies, or form submissions; review again if forms or an AI helper are added later."
+    - regime: "Event photography consent (community members)"
+      status: "APPLICABLE"
+      notes: "Real Tarkwa outreach photos include identifiable attendees at a mental health event; client confirmation of consent is tracked as a pre-deployment check."
+
+risk:
+  tier: "LOW"
+  mode: "FAST_TRACK"
+  rationale:
+    - "Public static HTML/CSS/minimal JS website with no backend server, no database, no user accounts or login, no payment processing, no contact forms, and no AI/agent runtime in v1."
+    - "Primary security risks are site defacement or phone/WhatsApp number tampering via Namecheap hosting access, missing TLS/security headers, and visitor privacy."
+  likely_production_tier: null
+  assurance:
+    asvs_level: "L1"
+    slsa_build_level: 1
+    slsa_source_level: 1
+
+lifecycle:
+  status: "APPROVED"
+  production_posture: "ELIGIBLE_WHEN_APPROVED"
+  spike_expires_at: null
+  development_lock: "UNLOCKED"
+  deployment_lock: "UNLOCKED"
+
+classification_levels: [PUBLIC, INTERNAL, CONFIDENTIAL, SENSITIVE, RESTRICTED]
+
+assets:
+  - id: "AST-001"
+    name: "Public static website files (HTML, CSS, JS, compressed images, poster-framed clips)"
+    classification: "PUBLIC"
+    owner: "PrinceCaleb.dev (Caleb)"
+    retention: "Versioned in git for lifetime of partnership"
+  - id: "AST-002"
+    name: "Namecheap hosting cPanel and SFTP deployment credentials"
+    classification: "RESTRICTED"
+    owner: "PrinceCaleb.dev (Caleb)"
+    retention: "Rotated on partner handoff or suspected exposure; never stored in repo"
+  - id: "AST-003"
+    name: "Tarkwa outreach and radio photography"
+    classification: "INTERNAL"
+    owner: "Together 2 Thrive / PrinceCaleb.dev"
+    retention: "Published subset becomes PUBLIC only after client confirms attendee consent"
+
+components:
+  - id: "CMP-001"
+    name: "Static web frontend on Namecheap hosting"
+    exposure: "INTERNET"
+    provider: "Namecheap"
+    ai_capability: false
+  - id: "CMP-002"
+    name: "Outbound client links and click-to-load embeds (WhatsApp wa.me, tel:, mailto:, Google Fonts, YouTube youtube-nocookie.com, social profiles)"
+    exposure: "THIRD_PARTY"
+    provider: "WhatsApp / Google Fonts / YouTube (nocookie) / Social Platforms"
+    ai_capability: false
+
+trust_boundaries:
+  - id: "TB-001"
+    name: "Public internet visitors to Namecheap static web server"
+    from: "PUBLIC_INTERNET"
+    to: ["CMP-001"]
+  - id: "TB-002"
+    name: "Maintainer release workspace to Namecheap hosting"
+    from: "MAINTAINER_WORKSTATION"
+    to: ["CMP-001"]
+
+data_flows:
+  - id: "FLW-001"
+    name: "Serve public informational pages and media over HTTPS"
+    origin: "CMP-001"
+    processing: "Static file delivery with security headers via .htaccess"
+    destination: "Website visitor browser"
+    classification: "PUBLIC"
+    retention: "Stateless; no visitor data stored by the site"
+    boundaries: ["TB-001"]
+  - id: "FLW-002"
+    name: "One-tap WhatsApp or phone call handoff from Get Help"
+    origin: "Website visitor device"
+    processing: "Client-side wa.me / tel: deep link directly to 054 783 5124; site never sees or logs message content"
+    destination: "Together 2 Thrive phone / WhatsApp"
+    classification: "PUBLIC"
+    retention: "Zero retention on website"
+    boundaries: ["TB-001"]
+
+identities:
+  - id: "ID-001"
+    name: "PrinceCaleb.dev maintainer"
+    type: "HUMAN"
+    authentication: "Namecheap cPanel/SFTP account with MFA and unique password"
+    resources: ["CMP-001"]
+    permissions: ["upload reviewed static release", "manage .htaccess and SSL certificate"]
+    forbidden_actions: ["commit hosting credentials to git", "deploy unreviewed contact/phone changes"]
+    human_approval: "Owner approval of baseline and pre-deploy verification"
+
+threats:
+  - id: "THR-001"
+    component_ids: ["CMP-001"]
+    scenario: "Missing HTTPS redirect or weak Namecheap .htaccess defaults allow clickjacking, MIME sniffing, or directory browsing"
+    likelihood: "MEDIUM"
+    impact: "MEDIUM"
+    control_ids: ["CTL-CFG-001"]
+    refs: ["OWASP-T10-2025:A02"]
+    residual_risk: "LOW"
+    owner: "PrinceCaleb.dev (Caleb)"
+    status: "OPEN"
+  - id: "THR-002"
+    component_ids: ["CMP-001"]
+    scenario: "Compromised Namecheap credentials or plain-FTP upload allow site defacement or swapping the Get Help phone/WhatsApp number"
+    likelihood: "LOW"
+    impact: "HIGH"
+    control_ids: ["CTL-SEC-001", "CTL-DEP-001"]
+    refs: ["OWASP-T10-2025:A02", "OWASP-T10-2025:A03"]
+    residual_risk: "LOW"
+    owner: "PrinceCaleb.dev (Caleb)"
+    status: "OPEN"
+  - id: "THR-003"
+    component_ids: ["CMP-001", "CMP-002"]
+    scenario: "Unsafe DOM manipulation or third-party script trackers leak visitor mental health browsing activity"
+    likelihood: "LOW"
+    impact: "MEDIUM"
+    control_ids: ["CTL-INP-001", "CTL-SC-001", "CTL-LOG-001"]
+    refs: ["OWASP-T10-2025:A05", "OWASP-T10-2025:A03"]
+    residual_risk: "LOW"
+    owner: "PrinceCaleb.dev (Caleb)"
+    status: "OPEN"
+  - id: "THR-004"
+    component_ids: ["CMP-001"]
+    scenario: "Implementation or deployment proceeds without explicit owner approval of the security baseline"
+    likelihood: "MEDIUM"
+    impact: "MEDIUM"
+    control_ids: ["CTL-GOV-001"]
+    refs: ["OWASP-T10-2025:A06"]
+    residual_risk: "LOW"
+    owner: "PrinceCaleb.dev (Caleb)"
+    status: "OPEN"
+
+controls:
+  - id: "CTL-GOV-001"
+    domain: "GOVERNANCE"
+    requirement: "No website implementation or Namecheap deployment until the owner explicitly approves this baseline version."
+    status: "VERIFIED"
+    owner: "PrinceCaleb.dev (Caleb)"
+    acceptance: "security-baseline.yaml is APPROVED with a verified digest matching the owner's explicit approval before build starts."
+    refs: ["SSDF-1.1:PO.1", "SSDF-1.1:PW.2", "OWASP-T10-2025:A06"]
+    evidence_ids: ["EVD-001"]
+  - id: "CTL-CFG-001"
+    domain: "CONFIG"
+    requirement: "Ship a hardened Namecheap .htaccess file enforcing HTTPS redirect, HSTS, strict Content-Security-Policy (self + Google Fonts + frame-src https://www.youtube-nocookie.com for click-to-load event videos; no inline eval or third-party JS), X-Content-Type-Options: nosniff, X-Frame-Options: DENY, Referrer-Policy: strict-origin-when-cross-origin, Permissions-Policy, and Options -Indexes."
+    status: "PLANNED"
+    owner: "PrinceCaleb.dev (Caleb)"
+    acceptance: ".htaccess is committed in the site root and verified with curl -I after deployment to Namecheap."
+    refs: ["OWASP-T10-2025:A02"]
+    evidence_ids: ["EVD-002"]
+  - id: "CTL-SEC-001"
+    domain: "SECRETS"
+    requirement: "Never store Namecheap cPanel, SFTP, or email credentials in the repository or client assets; enforce MFA on the Namecheap hosting account and scan the repo before upload."
+    status: "PLANNED"
+    owner: "PrinceCaleb.dev (Caleb)"
+    acceptance: "Secret scan finds zero credentials in git history or dist files; Namecheap MFA confirmed enabled."
+    refs: ["OWASP-T10-2025:A03"]
+    evidence_ids: ["EVD-002"]
+  - id: "CTL-INP-001"
+    domain: "INPUT"
+    requirement: "Zero server-side input handlers or forms in v1; minimal vanilla JS (mobile menu, tabs, click-to-load video) uses safe DOM APIs (textContent, classList, setAttribute on allowlisted paths) with no innerHTML or eval; all external links use rel='noopener noreferrer'."
+    status: "PLANNED"
+    owner: "PrinceCaleb.dev (Caleb)"
+    acceptance: "Code inspection confirms zero innerHTML/eval sinks and rel='noopener noreferrer' on all target='_blank' links."
+    refs: ["OWASP-T10-2025:A05"]
+    evidence_ids: ["EVD-002"]
+  - id: "CTL-SC-001"
+    domain: "SUPPLY_CHAIN"
+    requirement: "Ship zero third-party JavaScript libraries or trackers in production; inline Lucide SVG icons locally and load only Google Fonts CSS with system-ui fallback."
+    status: "PLANNED"
+    owner: "PrinceCaleb.dev (Caleb)"
+    acceptance: "Static output contains zero external <script> tags and zero runtime package dependencies."
+    refs: ["OWASP-T10-2025:A03"]
+    evidence_ids: ["EVD-002"]
+  - id: "CTL-DEP-001"
+    domain: "DEPLOY"
+    requirement: "Deploy to Namecheap exclusively over encrypted SFTP/FTPS or cPanel over HTTPS from a clean git commit, verifying the live Get Help phone number (054 783 5124), WhatsApp link, and 112 crisis guidance immediately after upload."
+    status: "PLANNED"
+    owner: "PrinceCaleb.dev (Caleb)"
+    acceptance: "Release tagged in git, uploaded via encrypted transport, and post-deploy smoke check confirms contact links and headers."
+    refs: ["OWASP-T10-2025:A02"]
+    evidence_ids: ["EVD-002"]
+  - id: "CTL-LOG-001"
+    domain: "LOGGING"
+    requirement: "Do not add invasive third-party behavioural trackers or store visitor PII in logs; use click-to-load youtube-nocookie.com embeds so no YouTube requests or cookies fire until play; rely on standard Namecheap HTTPS access/error logs for uptime troubleshooting."
+    status: "PLANNED"
+    owner: "PrinceCaleb.dev (Caleb)"
+    acceptance: "Zero tracking cookies or third-party analytics pixels present in production HTML."
+    refs: ["OWASP-T10-2025:A09"]
+    evidence_ids: ["EVD-002"]
+
+gates:
+  - id: "GATE-001"
+    stage: "PRE_IMPLEMENTATION"
+    name: "Owner security baseline approval"
+    blocking: true
+    owner: "PrinceCaleb.dev (Caleb)"
+    control_ids: ["CTL-GOV-001"]
+    required_evidence: ["EVD-001"]
+    evidence_ids: ["EVD-001"]
+    status: "VERIFIED"
+  - id: "GATE-002"
+    stage: "PRE_DEPLOY"
+    name: "Namecheap pre-launch header, secret, contact & consent check"
+    blocking: true
+    owner: "PrinceCaleb.dev (Caleb)"
+    control_ids: ["CTL-CFG-001", "CTL-SEC-001", "CTL-INP-001", "CTL-SC-001", "CTL-DEP-001", "CTL-LOG-001"]
+    required_evidence: ["EVD-002"]
+    status: "NOT_YET_BUILT"
+
+decisions: []
+
+evidence:
+  - id: "EVD-001"
+    type: "OWNER_APPROVAL"
+    status: "PASSED"
+    observed_at: "2026-12-07T18:13:31Z"
+    observer: "PrinceCaleb.dev (Caleb)"
+    location: "owner chat approval 2026-12-07T18:13:31Z"
+  - id: "EVD-002"
+    type: "MANUAL_REVIEW"
+    status: "NOT_YET_BUILT"
+    observed_at: null
+    observer: null
+    location: null
+
+monitoring:
+  handoff:
+    provider: "NONE"
+    owner: "PrinceCaleb.dev (Caleb)"
+    configuration_status: "NOT_CONFIGURED"
+    baseline_version: "1.0.0"
+    record_digest: null
+    environments: ["production"]
+    handed_off_at: null
+    acknowledged_at: null
+  signals:
+    - id: "MON-001"
+      name: "Site availability and TLS certificate validity"
+      source: "Namecheap AutoSSL / periodic HTTP check"
+      severity: "MEDIUM"
+      threshold: "HTTP != 200 or TLS expiry < 14 days"
+      route: "PrinceCaleb.dev (Caleb)"
+      runbook: "SECURITY.md#recovery-and-rollback"
+      status: "PLANNED"
+
+recovery:
+  owner: "PrinceCaleb.dev (Caleb)"
+  backup:
+    status: "PLANNED"
+    details: "Full static site source and optimised assets are version-controlled in git; no database exists."
+  restore:
+    status: "PLANNED"
+    details: "Re-upload last known-good git tag to Namecheap public_html via SFTP/cPanel."
+  rollback:
+    status: "PLANNED"
+    details: "Keep prior release zip archive locally/in git tag and restore into public_html within minutes."
+  incident_response:
+    status: "PLANNED"
+    details: "If defacement or tampering is suspected, immediately rotate Namecheap cPanel/SFTP password, verify MFA, wipe public_html, and redeploy clean git tag."
+
+supply_chain:
+  sbom:
+    required: false
+    format: "NONE"
+    status: "NOT_APPLICABLE"
+    reason: "Pure hand-authored static HTML/CSS/vanilla JS site with zero runtime third-party packages."
+  provenance:
+    status: "PLANNED"
+    details: "Releases are created directly from tagged git commits in the project repository."
+  dependency_policy:
+    lockfile_required: false
+    update_automation: "None needed for zero-dependency static HTML/CSS/JS; review Google Fonts link on updates."
+    vulnerability_gate_severity: "HIGH"
+  vulnerability_management:
+    status: "PLANNED"
+    remediation_sla_days: 30
+    disclosure: "together2thrive2@gmail.com / PrinceCaleb.dev partner contact"
+    support_policy: "Maintained by PrinceCaleb.dev under the 18-month creative & technology partnership."
+    details: ""
+
+capabilities:
+  handles_files: false
+  uses_self_contained_tokens: false
+  uses_federated_login: false
+
+source:
+  repository: "local git workspace: together-2-thrive (PrinceCaleb.dev)"
+  protected_branch: false
+  history_protected: false
+  required_checks: []
+  review_policy: "NONE"
+
+engineering:
+  secure_coding:
+    status: "PLANNED"
+    practice: "Static HTML5 with zero innerHTML/eval sinks, rel='noopener noreferrer' on external links, and hardened .htaccess headers."
+
+approval:
+  decision: "APPROVED"
+  approver: "PrinceCaleb.dev (Caleb)"
+  approved_at: "2026-12-07T18:13:31Z"
+  baseline_version: "1.0.0"
+  record_digest: "e6f204dd43926348394f2741dc296dea80b5cc9cb7f3c807423d4a18204a0cd3"
+  scope: ["development", "production:namecheap-static"]
+  expires_at: null
+
+changes: []

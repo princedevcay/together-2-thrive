@@ -1,0 +1,9 @@
+# Private client exports, raw WhatsApp media, and unapproved attendee footage
+client/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
