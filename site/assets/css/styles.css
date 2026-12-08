@@ -206,6 +206,10 @@ h3 {
   margin-inline: auto;
 }
 
+.section-cta {
+  margin-top: 40px;
+}
+
 /* Pill Buttons */
 .btn-group {
   display: flex;
